@@ -115,3 +115,12 @@ Run `/api/benchmark/run?limit=25&dataset=synthetic_ids` (or select the dataset i
 - Benchmark output reports field-level F1, average/max milliseconds per page, pages per minute, and the under-three-second rate. These are measurements from the machine running the benchmark, not universal guarantees.
 - The live OCR demo masks identity-number values and redacts sensitive number patterns in displayed OCR text.
 - All reviewer corrections and decisions are recorded in the audit history.
+
+
+## Final acceptance evidence
+
+See [PS03_FINAL_ACCEPTANCE.md](PS03_FINAL_ACCEPTANCE.md) for the requirement-by-requirement implementation map, local synthetic-ID benchmark evidence, dataset limitations, and remaining acceptance gates. The report intentionally distinguishes implemented functionality from metrics that still require full labelled datasets and target-machine testing.
+
+## PS-03 requirements and success-metric mapping
+
+See [PS03_REQUIREMENTS_AND_METRICS.md](PS03_REQUIREMENTS_AND_METRICS.md) for the full requirement-to-code mapping, metric definitions, acceptance targets and reproducible evaluation steps. The dashboard includes the field-level F1 target (≥85%) and the percentage of benchmark pages completed under 3 seconds.

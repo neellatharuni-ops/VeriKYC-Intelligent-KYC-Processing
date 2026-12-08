@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from ..auth import ROLE_KYC_EXECUTIVE, get_current_user
 from ..database import get_db
 from ..models import AuditLog, Document, User
+from ..services.masking import mask_field_value, redact_sensitive_text_for_log
 
 router = APIRouter(prefix="/api/audit", tags=["Audit"])
 
@@ -18,12 +19,12 @@ def _serialize_audit(row: AuditLog) -> dict:
         "audit_id": row.audit_id,
         "document_id": row.document.document_id if row.document else str(row.document_id),
         "field_name": row.field_name,
-        "previous_value": row.previous_value,
-        "updated_value": row.updated_value,
+        "previous_value": mask_field_value(row.field_name or "", row.previous_value),
+        "updated_value": mask_field_value(row.field_name or "", row.updated_value),
         "reviewer": row.reviewer_name,
         "reviewer_role": row.reviewer_role,
         "action_performed": row.action_performed,
-        "correction_reason": row.correction_reason,
+        "correction_reason": redact_sensitive_text_for_log(row.correction_reason or ""),
         "timestamp": row.timestamp,
     }
 

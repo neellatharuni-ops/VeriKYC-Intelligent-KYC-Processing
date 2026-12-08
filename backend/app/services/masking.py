@@ -44,8 +44,17 @@ def redact_sensitive_text_for_log(text: str) -> str:
     """Redact potential ID patterns before any diagnostic logging."""
     if not text:
         return ""
-    # Mask 12-digit numbers, PAN-like codes, or long numeric strings
+    # Redact common government/tax identifiers and long numeric identifiers.
     text = re.sub(r"\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b", "XXXX-XXXX-XXXX", text)
-    text = re.sub(r"\b[A-Z]{5}\d{4}[A-Z]\b", "XXXXX0000X", text)
+    text = re.sub(r"\b[A-Z]{5}\d{4}[A-Z]\b", "XXXXX0000X", text, flags=re.IGNORECASE)
+    # Label-aware masking catches synthetic and institution-specific alphanumeric IDs.
+    text = re.sub(
+        r"(?i)(\b(?:test\s*id(?:\s*number)?|id(?:entity)?\s*(?:number|no\.?|#)|card\s*(?:number|no\.?|#)|customer\s*id|kyc\s*(?:id|reference)|pan)\s*[:#-]?\s*)([A-Z0-9][A-Z0-9 -]{4,23})",
+        lambda m: m.group(1) + mask_id_number(m.group(2)),
+        text,
+    )
+    # Phone/mobile numbers are sensitive even when not used as an ID.
+    text = re.sub(r"(?i)(\b(?:mobile|phone|telephone|contact)\s*(?:number|no\.?|#)?\s*[:#-]?\s*)(\+?\d[\d ()-]{7,}\d)", r"\1[REDACTED_PHONE]", text)
+    # Mask long unlabelled numeric runs as a final safety net.
     text = re.sub(r"\b\d{6,}\b", "[REDACTED_NUM]", text)
     return text

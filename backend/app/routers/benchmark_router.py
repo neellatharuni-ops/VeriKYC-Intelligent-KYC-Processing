@@ -5,6 +5,7 @@ from ..config import PROJECT_ROOT
 from ..services.benchmark_service import load_manifest, score_record, aggregate
 from ..services.ocr_service import run_ocr_on_image
 from ..services.extractor import extract_fields_from_pages
+from ..services.masking import mask_field_value
 
 router = APIRouter(prefix="/api/benchmark", tags=["OCR Benchmark"])
 
@@ -59,7 +60,7 @@ def dataset_status():
         ],
         "manifest_total": sum(counts.values()),
         "manifest_path": "datasets/manifest.jsonl",
-        "note": "FUNSD evaluates forms; SROIE evaluates receipts. Results are reported separately. Dataset source files are not bundled in this project ZIP.",
+        "note": "FUNSD testing/training images and annotations are bundled; synthetic ID samples are bundled. The complete SROIE receipt image/box/entity corpus is not bundled and must be added locally. Results are reported separately.",
     }
 
 @router.post("/run")
@@ -100,6 +101,13 @@ def run_benchmark(limit: int = Query(25, ge=1, le=200), dataset: str | None = Qu
         except Exception as exc:
             results.append({"image":row.get('image'),"dataset":row.get('dataset','unknown'),"error":str(exc)})
     good=[r for r in results if 'error' not in r]
+    # Keep benchmark calculations exact-match based, but never expose raw identifiers
+    # in the dashboard's JSON diagnostics or per-record result table.
+    for row in good:
+        for check in row.get("field_checks", []):
+            if check.get("field") == "id_number":
+                check["expected"] = mask_field_value("id_number", check.get("expected"))
+                check["predicted"] = mask_field_value("id_number", check.get("predicted"))
     groups={}
     for name in sorted(set(r['dataset'] for r in good)):
         groups[name]=aggregate([r for r in good if r['dataset']==name])

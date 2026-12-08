@@ -278,6 +278,31 @@ def run_validation_engine(
             is_flagged=False,
         )
 
+    # Cross-field date consistency: a document cannot be dated before the applicant's DOB.
+    parsed_dob = parse_supported_date(dob_val)
+    parsed_doc_date = parse_supported_date(doc_date_val)
+    if parsed_dob and parsed_doc_date and parsed_doc_date < parsed_dob:
+        msg = "Document date is earlier than the applicant's date of birth; verify both dates against the source image."
+        dob_outcome = report.field_outcomes.get("date_of_birth")
+        if dob_outcome:
+            dob_outcome.status = "invalid"
+            dob_outcome.message = msg
+            dob_outcome.is_flagged = True
+            dob_outcome.flag_reason = msg
+        report.rule_checks.append(
+            RuleCheckOutcome(
+                rule_code="CROSS_DATE_DOB_AFTER_DOCUMENT",
+                rule_category="cross_field",
+                field_name="date_of_birth",
+                passed=False,
+                severity="error",
+                message=msg,
+            )
+        )
+        report.review_needed = True
+        report.review_category = "cross_field_mismatch"
+        report.review_reasons.append("Date of birth is later than the document date")
+
     # 4. ID Number
     id_val, id_conf = field_values.get("id_number", (None, None))
     id_status, id_msg = validate_id_number(doc_type, id_val)

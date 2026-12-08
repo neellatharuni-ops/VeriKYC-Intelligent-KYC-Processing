@@ -2,19 +2,81 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VeriKYC | Document Intelligence</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111b2c;--panel2:#0d1625;--line:#24334b;--muted:#91a2bd;--text:#edf4ff;--mint:#5eead4;--blue:#9bb5ff;--warn:#f5c76b;--red:#ff9b9b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3555 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,system-ui,sans-serif}.shell{max-width:1240px;margin:auto;padding:28px 22px 60px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{font-weight:900;letter-spacing:.13em}.brand span{color:var(--mint)}.tag{font-size:11px;letter-spacing:.12em;border:1px solid #2b625f;color:var(--mint);border-radius:30px;padding:6px 11px}.hero{padding:44px 0 28px}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.03;letter-spacing:-.04em;margin:12px 0}.hero h1 em{font-style:normal;color:var(--mint)}.hero p{max-width:720px;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns: minmax(300px,.85fr) minmax(0,1.35fr);gap:18px}.panel{background:linear-gradient(145deg,#142137,#0f1929);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0003}.panel h2{margin:0 0 16px;font-size:18px}.field{margin:15px 0}label{display:block;font-size:13px;color:#c5d2e7;margin-bottom:7px}input,select{width:100%;background:#091322;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px}button{border:0;border-radius:10px;padding:12px 16px;font-weight:800;background:linear-gradient(90deg,var(--mint),var(--blue));color:#07131f;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.wide{width:100%;margin-top:8px}.subtle{background:#1b2b42;color:#dbe8ff;border:1px solid #304461}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat,.dataset,.kv{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.stat strong{font-size:26px;display:block}.stat span,.dataset small,.kv small{font-size:12px;color:var(--muted)}.dataset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dataset b{display:block;margin-bottom:4px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-right:7px}.dot.ok{background:var(--mint)}.status{padding:10px 12px;background:#1b2d43;border:1px solid #2b4562;border-radius:10px;margin:12px 0;color:var(--mint)}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kv strong{display:block;overflow-wrap:anywhere}.kv small{display:block;text-transform:capitalize}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#07111f;border:1px solid var(--line);border-radius:12px;padding:14px;color:#dce9ff;max-height:360px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace}.section{margin-top:18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:220px}.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#241f16;color:#e8d8b4;border-radius:7px;font-size:12px;margin-top:14px}.hidden{display:none}.foot{margin-top:22px;color:var(--muted);font-size:12px}@media(max-width:850px){.grid{grid-template-columns:1fr}.dataset-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.shell{padding:18px 14px}.panel{padding:17px}.fields{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* VeriKYC enterprise UI refresh */
+:root{
+ color-scheme:light;
+ --bg:#f4f7fb;--panel:#ffffff;--panel2:#f7f9fc;--line:#e4eaf2;
+ --muted:#68778d;--text:#17243a;--mint:#087f8c;--blue:#315bd6;
+ --warn:#a96712;--red:#bd3e50;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+.shell{max-width:1440px;margin:auto;padding:24px 34px 54px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:14px 20px;box-shadow:0 8px 28px #17243a0a}
+.brand{font-size:18px;letter-spacing:.08em;color:#14243b}
+.brand span{color:#087f8c}
+.nav a{color:#36516e!important;font-size:13px;margin:0 10px}
+.tag{font-size:10px;letter-spacing:.1em;border:1px solid #c9e6e7;color:#087f8c;background:#effafa;border-radius:30px;padding:6px 11px;font-weight:800}
+.hero{padding:34px 4px 22px}
+.eyebrow{color:#087f8c;font-size:11px;letter-spacing:.16em;font-weight:850}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.045em;margin:10px 0;color:#15243a}
+.hero h1 em{color:#087f8c}
+.hero p{max-width:760px;color:#68778d;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.5fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px #1c35530a}
+.panel h2{margin:0 0 16px;font-size:17px;color:#1b2c44}
+.panel h3{color:#1b2c44}
+.field{margin:16px 0}
+label{display:block;font-size:12px;color:#40536d;margin-bottom:7px;font-weight:700}
+input,select{width:100%;background:#fbfcfe;border:1px solid #dbe3ed;border-radius:9px;color:#17243a;padding:11px 12px;font:inherit}
+input:focus,select:focus{outline:3px solid #087f8c20;border-color:#087f8c}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:750;background:#087f8c;color:#fff;cursor:pointer;box-shadow:0 4px 10px #087f8c20}
+button:hover{background:#066d78}
+button:disabled{opacity:.55;cursor:wait}
+.wide{width:100%;margin-top:8px}
+.subtle{background:#eef3f8;color:#30445f;border:1px solid #dce5ef;box-shadow:none}
+.subtle:hover{background:#e3ebf4}
+.muted,.hint{color:var(--muted)}
+.hint{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat,.dataset,.kv{background:#f8fafd;border:1px solid #e5ebf3;border-radius:11px;padding:14px;min-width:0}
+.stat strong{font-size:25px;display:block;color:#1a2c46;letter-spacing:-.03em}
+.stat span,.dataset small,.kv small{font-size:11px;color:#718096}
+.dataset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dataset b{display:block;margin-bottom:5px;color:#1d3049}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d69a39;margin-right:7px}
+.dot.ok{background:#0b9b82}
+.status{padding:10px 12px;background:#effafa;border:1px solid #cce9e7;border-radius:9px;margin:12px 0;color:#087f8c;font-weight:650}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.kv strong{display:block;overflow-wrap:anywhere;color:#1b2c44;margin:4px 0}
+.kv small{display:block;text-transform:capitalize}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fc;border:1px solid #e3eaf2;border-radius:10px;padding:14px;color:#34465f;max-height:360px;overflow:auto;font:12px/1.55 ui-monospace,Consolas,monospace}
+.section{margin-top:18px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar select{max-width:240px}
+.notice{border-left:3px solid #d69a39;padding:11px 13px;background:#fff9ed;color:#77521e;border-radius:7px;font-size:12px;margin-top:14px}
+.hidden{display:none}
+.foot{margin-top:22px;color:#7b899c;font-size:12px}
+details summary{cursor:pointer;color:#36516e;font-weight:650}
+a{color:#087f8c}
+@media(max-width:850px){.shell{padding:16px}.grid{grid-template-columns:1fr}.dataset-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.nav{position:relative;flex-wrap:wrap}}
+@media(max-width:520px){.shell{padding:12px}.panel{padding:16px}.fields,.dataset-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:25px}}
+
 </style></head><body><main class="shell">
-<header class="nav"><div class="brand">VERI<span>KYC</span></div> <a href="/review" style="float:right;color:#73d5c2;font-weight:700;text-decoration:none">Human Review →</a><div class="tag">PS-03 · DOCUMENT INTELLIGENCE</div></header>
-<section class="hero"><div class="eyebrow">BILINGUAL OCR · VALIDATION · HUMAN REVIEW</div><h1>Documents in.<br><em>Decisions with confidence.</em></h1><p>Process forms, identity-style cards, receipts and official letters with the VeriKYC OCR pipeline. Review extracted fields, confidence signals and benchmark coverage from one workspace.</p></section>
-<div class="grid"><section class="panel"><h2>Live document processing</h2><form id="ocrForm"><div class="field"><label for="file">Choose a document image</label><input id="file" name="file" type="file" accept="image/png,image/jpeg" required><div class="hint">PNG or JPEG · max 10 MB · use fictional or non-sensitive test data</div></div><div class="field"><label for="doctype">Document category</label><select id="doctype" name="document_type"><option>KYC Application Form</option><option>Identity Card</option><option>Receipt</option><option>Official Letter</option></select></div><div class="field"><label for="lang">OCR language</label><select id="lang" name="language"><option value="eng">English</option><option value="tel">Telugu</option><option value="eng+tel">English + Telugu</option></select></div><button class="wide" id="processBtn">Process document →</button></form><div class="hint" id="engineInfo">Checking OCR engine…</div><div class="notice">Demo safety: never upload real Aadhaar, PAN, passport, bank statement or other sensitive identity documents.</div></section>
+<header class="nav"><div class="brand">VERI<span>KYC</span></div><nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#workspace">Document processing</a><a href="#datasets">Datasets</a><a href="#benchmarks">Benchmarks</a><a href="/review">Human review →</a><a href="/docs">API docs</a></nav><div class="tag">PS-03 · BFSI DOCUMENT INTELLIGENCE</div></header>
+<section class="hero" id="overview"><div class="eyebrow">BILINGUAL OCR · VALIDATION · HUMAN REVIEW</div><h1>Documents in.<br><em>Decisions with confidence.</em></h1><p>Process forms, identity-style cards, receipts and official letters with the VeriKYC OCR pipeline. Review extracted fields, confidence signals and benchmark coverage from one workspace.</p></section>
+<div class="grid" id="workspace"><section class="panel"><h2>Live document processing</h2><form id="ocrForm"><div class="field"><label for="file">Choose a document image</label><input id="file" name="file" type="file" accept="image/png,image/jpeg" required><div class="hint">PNG or JPEG · max 10 MB · use fictional or non-sensitive test data</div></div><div class="field"><label for="doctype">Document category</label><select id="doctype" name="document_type"><option>KYC Application Form</option><option>Identity Card</option><option>Receipt</option><option>Official Letter</option></select></div><div class="field"><label for="lang">OCR language</label><select id="lang" name="language"><option value="eng">English</option><option value="tel">Telugu</option><option value="eng+tel">English + Telugu</option></select></div><button class="wide" id="processBtn">Process document →</button></form><div class="hint" id="engineInfo">Checking OCR engine…</div><div class="notice">Demo safety: never upload real Aadhaar, PAN, passport, bank statement or other sensitive identity documents.</div></section>
 <section class="panel"><h2>Extraction workspace</h2><div id="empty" class="muted">Results will appear here after processing. Confidence is shown only when returned by the OCR engine; missing or low-confidence fields are flagged for review.</div><div id="ocrResults" class="hidden"><div class="stats"><div class="stat"><strong id="confidence">—</strong><span>Mean OCR confidence</span></div><div class="stat"><strong id="fieldCount">0</strong><span>Fields extracted</span></div><div class="stat"><strong id="reviewCount">0</strong><span>Review flags</span></div></div><div class="status" id="ocrStatus"></div><div class="fields" id="fieldGrid"></div><h3>Recognized text</h3><pre class="output" id="ocrText"></pre><details><summary>Raw response and bounding-box metadata</summary><pre class="output" id="rawJson"></pre></details></div></section></div>
-<section class="panel section"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Dataset coverage</h2><button class="subtle" id="refresh">Refresh status</button></div><div class="stats"><div class="stat"><strong id="manifestTotal">—</strong><span>Manifest records</span></div><div class="stat"><strong id="funsdCount">0</strong><span>FUNSD form records</span></div><div class="stat"><strong id="sroieCount">0</strong><span>SROIE receipt records</span></div></div><div class="dataset-grid" id="datasetCards"></div><p class="hint" id="datasetNote">Loading local dataset status…</p></section>
-<section class="panel section"><h2>Run a controlled OCR benchmark</h2><p class="muted">Benchmark a bounded sample so the browser stays responsive. Choose one dataset to keep unlike document tasks separate.</p><div class="toolbar"><select id="benchmarkDataset"><option value="">All available datasets</option><option value="FUNSD">FUNSD · Forms</option><option value="SROIE">SROIE · Receipts</option><option value="synthetic_ids">Synthetic IDs</option></select><select id="benchmarkLimit"><option value="10">10 records</option><option value="25" selected>25 records</option><option value="50">50 records</option><option value="100">100 records</option><option value="200">200 records</option></select><button id="runBenchmark">Run benchmark</button></div><div id="benchmarkMetrics" class="hidden section">
+<section class="panel section" id="datasets"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Dataset coverage</h2><button class="subtle" id="refresh">Refresh status</button></div><div class="stats"><div class="stat"><strong id="manifestTotal">—</strong><span>Manifest records</span></div><div class="stat"><strong id="funsdCount">0</strong><span>FUNSD form records</span></div><div class="stat"><strong id="sroieCount">0</strong><span>SROIE receipt records</span></div></div><div class="dataset-grid" id="datasetCards"></div><p class="hint" id="datasetNote">Loading local dataset status…</p></section>
+<section class="panel section" id="benchmarks"><h2>Run a controlled OCR benchmark</h2><p class="muted">Benchmark a bounded sample so the browser stays responsive. Choose one dataset to keep unlike document tasks separate.</p><div class="toolbar"><select id="benchmarkDataset"><option value="">All available datasets</option><option value="FUNSD">FUNSD · Forms</option><option value="SROIE">SROIE · Receipts</option><option value="synthetic_ids">Synthetic IDs</option></select><select id="benchmarkLimit"><option value="10">10 records</option><option value="25" selected>25 records</option><option value="50">50 records</option><option value="100">100 records</option><option value="200">200 records</option></select><button id="runBenchmark">Run benchmark</button></div><div id="benchmarkMetrics" class="hidden section">
 <div class="stats">
 <div class="stat"><strong id="metricF1">—</strong><span>Field-level F1 · target ≥ 0.85</span></div>
 <div class="stat"><strong id="metricPrecision">—</strong><span>Precision</span></div>
 <div class="stat"><strong id="metricRecall">—</strong><span>Recall</span></div>
 <div class="stat"><strong id="metricStp">—</strong><span>Straight-through rate</span></div>
 <div class="stat"><strong id="metricPpm">—</strong><span>Pages per minute</span></div>
+<div class="stat"><strong id="metricUnder3">—</strong><span>Pages under 3 seconds · target 100%</span></div>
 <div class="stat"><strong id="metricAvg">—</strong><span>Average processing time</span></div>
 <div class="stat"><strong id="metricMax">—</strong><span>Maximum processing time</span></div>
 <div class="stat"><strong id="metricSuccess">—</strong><span>Successful pages</span></div>
@@ -36,6 +98,7 @@ el('metricPrecision').textContent=fmt(m.precision_percent,'%');
 el('metricRecall').textContent=fmt(m.recall_percent,'%');
 el('metricStp').textContent=fmt(p.straight_through_processing_rate_percent,'%');
 el('metricPpm').textContent=fmt(p.pages_per_minute);
+el('metricUnder3').textContent=fmt(p.under_3_seconds_rate_percent,'%')+(p.under_3_seconds_rate_percent===100?' ✓':'');
 el('metricAvg').textContent=fmt(p.average_ms_per_page,' ms');
 el('metricMax').textContent=fmt(p.max_ms_per_page,' ms');
 el('metricSuccess').textContent=fmt(p.successful_pages);

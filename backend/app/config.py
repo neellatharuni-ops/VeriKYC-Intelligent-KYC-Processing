@@ -21,7 +21,10 @@ DATABASE_URL = os.getenv(
     f"sqlite:///{(DATA_DIR / 'verikyc.db').as_posix()}",
 )
 
-SECRET_KEY = os.getenv("VERIKYC_SECRET_KEY") or os.urandom(32).hex()
+SECRET_KEY = os.getenv(
+    "VERIKYC_SECRET_KEY",
+    "verikyc-hackathon-demo-secret-key-not-for-production",
+)
 
 TESSERACT_CMD = os.getenv(
     "TESSERACT_CMD",

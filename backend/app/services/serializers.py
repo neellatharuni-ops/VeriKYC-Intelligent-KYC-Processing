@@ -2,7 +2,7 @@
 from typing import Any, Dict, List
 
 from ..models import Document, ExtractedField
-from .masking import mask_field_value
+from .masking import mask_field_value, redact_sensitive_text_for_log
 
 
 def build_structured_json(doc: Document, *, mask_sensitive: bool = True) -> Dict[str, Any]:
@@ -92,7 +92,7 @@ def serialize_document_detail(
             "is_blurry": bool(p.is_blurry),
             "quality_status": p.quality_status,
             "skew_angle": p.skew_angle,
-            "raw_ocr_text": p.raw_ocr_text,
+            "raw_ocr_text": redact_sensitive_text_for_log(p.raw_ocr_text or ""),
             "ocr_mean_confidence": p.ocr_mean_confidence,
         }
         for p in sorted(doc.pages, key=lambda x: x.page_number)
@@ -152,7 +152,7 @@ def serialize_document_detail(
             "field_name": c.field_name,
             "previous_value": mask_field_value(c.field_name, c.previous_value, mask_sensitive=mask_sensitive),
             "updated_value": mask_field_value(c.field_name, c.updated_value, mask_sensitive=mask_sensitive),
-            "correction_reason": c.correction_reason,
+            "correction_reason": redact_sensitive_text_for_log(c.correction_reason or ""),
             "action_type": c.action_type,
             "reviewer_name": c.reviewer.full_name if c.reviewer else "Unknown",
             "created_at": c.created_at,
