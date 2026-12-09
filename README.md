@@ -1,126 +1,402 @@
-# VeriKYC — Document Intelligence Website
+# VeriKYC — Intelligent KYC Document Processing & Human Review
 
-A local FastAPI + Tesseract prototype for English/Telugu OCR, structured field extraction, confidence-based review, and dataset benchmarking.
+**Bilingual OCR · Structured Data Extraction · Document Validation · Human Review**
 
-## What is included
+VeriKYC is a local document-intelligence prototype designed to simplify KYC document processing for the BFSI sector. It combines English and Telugu OCR, structured field extraction, validation rules, confidence-based exception handling and human review in a unified web application.
 
-- Browser dashboard at `http://127.0.0.1:8081/` with live OCR, dataset inventory and benchmark controls.
-- Existing OCR pipeline and REST API (`/api/ocr-demo/*`, `/api/benchmark/*`).
-- FUNSD adapter for form images + annotation JSON.
-- SROIE adapter for image/box/entity folders, plus `prepare_sroie_hf.py` for the Hugging Face copy of ICDAR2019-SROIE.
-- Three fictional synthetic ID samples.
-- Bounded benchmark runs (10–200 records) so a large dataset does not lock up the browser.
+The system processes supported document types, extracts relevant information into structured data, identifies missing or low-confidence fields and routes exceptions for human verification.
 
-## Important dataset status
+> **Project:** PS-03 — Intelligent KYC Document Processing  
+> **Domain:** BFSI & FinTech  
+> **Platform:** Local web application  
+> **Status:** Functional prototype
 
-This ZIP includes FUNSD training/testing images and annotations under `datasets/funsd/`, plus the supplied SROIE source package under `datasets/sroie_source/`. The supplied SROIE package is metadata-oriented and does **not** include the full receipt image/box/entity corpus required by the SROIE benchmark adapter; full SROIE image benchmarking therefore still requires the complete authorized dataset. See `datasets/README.md` and `DATASET_PACKAGE_STATUS.md` for exact contents and setup. Follow each dataset's license and usage terms.
+---
 
-## Windows setup
+## 1. Key Features
 
-1. Install Python 3.10+ and Tesseract OCR. Install the `eng` and `tel` language data if bilingual OCR is required. See `backend/OCR_SETUP.md`.
-2. Open PowerShell in this project folder and run:
+### Document Processing
+- Supports classification of forms, receipts, ID-style cards and letters.
+- Processes document images using OpenCV and Tesseract OCR.
+- Supports English (`eng`), Telugu (`tel`) and bilingual (`eng+tel`) OCR.
+- Includes image preprocessing, deskewing and image-quality checks.
 
-   ```powershell
-   py -m venv backend\.venv
-   backend\.venv\Scripts\Activate.ps1
-   py -m pip install -r backend\requirements.txt
-   ```
+### Intelligent Field Extraction
+Extracts key information into structured JSON:
 
-3. Start the website:
+- Full name
+- Date of birth
+- ID number
+- Address
+- Document date
 
-   ```powershell
-   cd backend
-   py -m uvicorn app.main:app --host 127.0.0.1 --port 8081
-   ```
+Includes bilingual label matching, OCR text normalization and field-level confidence information.
 
-4. Open `http://127.0.0.1:8081/`.
+### Validation and Exception Handling
+- Date-format validation.
+- ID-format validation.
+- Mandatory-field checks.
+- Cross-field validation.
+- Missing-field and low-confidence detection.
+- Confidence-based human review routing.
 
-## Add the SROIE data you already downloaded
+### Human Review and Audit
+- Role-based KYC Operations Executive and Senior KYC Checker workflows.
+- Field confirmation and correction with a mandatory reason.
+- Source-image inspection and OCR bounding-box highlighting when coordinates are available.
+- Approve, Return and Escalate decisions.
+- Audit history for reviewer corrections and decisions.
 
-If the previous `datasets` package download is available on your computer, copy the entire folder `datasets\sroie_huggingface` from the previous project into this project's `datasets\sroie_huggingface` folder. Then, from this project root:
+### Security and Privacy
+- Masks sensitive identity-number values in the live OCR interface.
+- Redacts sensitive numeric patterns from applicable audit reasons and processing diagnostics.
+- Restricts protected ID-number editing through the executive review role.
+- Uses fictional or authorized test documents for demonstration.
+
+---
+
+## 2. Application Workflow
+
+```text
+Document Upload
+      |
+      v
+Image Preprocessing
+      |
+      v
+Document Classification
+      |
+      v
+Tesseract OCR (English / Telugu)
+      |
+      v
+Structured Field Extraction
+      |
+      v
+Field Validation & Confidence Checks
+      |
+      +----------------------+
+      |                      |
+      v                      v
+Valid / Ready          Missing or Low Confidence
+      |                      |
+      v                      v
+Processing Status       Human Review Queue
+                             |
+                             v
+                    Executive Verification
+                             |
+                             v
+                    Senior Checker Decision
+                             |
+                             v
+                    Audit History & Reports
+```
+
+---
+
+## 3. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| OCR Engine | Tesseract OCR |
+| Image Processing | OpenCV |
+| OCR Languages | English and Telugu |
+| Web Interface | HTML, CSS, JavaScript |
+| Database | SQLite |
+| ORM | SQLAlchemy |
+| Testing | Pytest |
+| Benchmarking | Custom dataset adapters and evaluation metrics |
+
+The extraction pipeline uses rule-based field extraction rather than requiring a large language model.
+
+---
+
+## 4. Project Structure
+
+```text
+VeriKYC/
+├── backend/
+│   ├── app/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── static/
+│   │   ├── auth.py
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── schemas.py
+│   ├── tests/
+│   ├── data/
+│   ├── requirements.txt
+│   └── OCR_SETUP.md
+├── datasets/
+│   ├── funsd/
+│   ├── sroie_source/
+│   ├── synthetic_ids/
+│   ├── manifest.jsonl
+│   └── README.md
+├── scripts_generate_synthetic_ids.py
+├── scripts_prepare_benchmarks.py
+├── prepare_sroie_hf.py
+├── PS03_FINAL_ACCEPTANCE.md
+├── PS03_REQUIREMENTS_AND_METRICS.md
+├── README.md
+└── START_HERE.bat
+```
+
+---
+
+## 5. Installation and Setup — Windows
+
+### Prerequisites
+
+- Windows 10 or later
+- Python 3.10+
+- Tesseract OCR
+- English and Telugu Tesseract language data, if bilingual OCR is required
+
+Refer to [`backend/OCR_SETUP.md`](backend/OCR_SETUP.md) for OCR installation details.
+
+### Step 1: Create a virtual environment
+
+Open PowerShell in the project root:
 
 ```powershell
-py -m pip install datasets
-py .\prepare_sroie_hf.py
+py -m venv backend\.venv
+```
+
+### Step 2: Activate the environment
+
+```powershell
+.\backend\.venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install dependencies
+
+```powershell
+py -m pip install -r backend\requirements.txt
+```
+
+### Step 4: Start the application
+
+```powershell
+cd backend
+py -m uvicorn app.main:app --host 127.0.0.1 --port 8081
+```
+
+### Step 5: Open the application
+
+| Interface | URL |
+|---|---|
+| Dashboard | http://127.0.0.1:8081/ |
+| Human Review | http://127.0.0.1:8081/review |
+| API Documentation | http://127.0.0.1:8081/docs |
+
+The application runs locally on your machine.
+
+---
+
+## 6. Human Review Workflow
+
+The review module provides two demonstration roles.
+
+**KYC Operations Executive**
+- Inspects documents in the review queue.
+- Confirms extracted field values.
+- Corrects permitted fields.
+- Provides a reason for each correction.
+
+**Senior KYC Checker**
+- Reviews the verification outcome.
+- Examines the correction and audit history.
+- Makes the final Approve, Return or Escalate decision.
+
+When OCR bounding-box coordinates are available, the corresponding image regions can be highlighted. The interface reports unavailable coordinates rather than generating artificial highlights.
+
+Demo authentication is intended for local hackathon demonstrations only. Replace demonstration authentication before any real deployment. Do not publish reusable demo passwords in a public repository.
+
+---
+
+## 7. Dataset and Benchmark Support
+
+VeriKYC includes dataset adapters and benchmark utilities for evaluating document-processing performance.
+
+| Dataset | Purpose | Current availability |
+|---|---|---|
+| FUNSD | Form understanding | Training/testing images and annotations included |
+| SROIE | Receipt information extraction | Source metadata and helper package included; full image corpus required separately |
+| Synthetic IDs | Identity-style document extraction | Three fictional sample images included |
+
+### FUNSD Setup
+
+Download FUNSD from:
+
+https://guillaumejaume.github.io/FUNSD/
+
+Extract the training and testing directories under:
+
+```text
+datasets/funsd/
+    training_data/
+        images/
+        annotations/
+    testing_data/
+        images/
+        annotations/
+```
+
+Run the manifest builder:
+
+```powershell
 py .\scripts_prepare_benchmarks.py
 ```
 
-The converter creates `datasets\sroie\train\img`, `box`, and `entities`. The manifest builder should then report SROIE records. SROIE labels are receipt fields (`company`, `date`, `address`, `total`); `company` is kept as `merchant_name`, **not** a KYC person's full name.
+### SROIE Setup
 
-Alternatively, the official RRC download requires registration: https://rrc.cvc.uab.es/?ch=13&com=downloads .
+The included SROIE source package does not contain the complete receipt image, box and entity corpus required by the benchmark adapter.
 
-## Add FUNSD
+The complete authorized dataset must be obtained separately.
 
-Download FUNSD from https://guillaumejaume.github.io/FUNSD/ and extract its `training_data` and `testing_data` directories under `datasets\funsd`, retaining each split's `images` and `annotations` subfolders. Then run:
+Official dataset download:
 
-```powershell
-py .\scripts_prepare_benchmarks.py
+https://rrc.cvc.uab.es/?ch=13&com=downloads
+
+For the Hugging Face preparation workflow, refer to `prepare_sroie_hf.py` and the dataset instructions.
+
+SROIE receipt fields such as company, date, address and total must be evaluated separately from KYC identity fields. The company name is treated as `merchant_name`, not as a person's full name.
+
+Always follow the dataset's license and usage conditions.
+
+---
+
+## 8. Benchmarking and Performance
+
+The benchmark module provides:
+
+- Field-level precision, recall and F1.
+- Per-field metrics.
+- Micro-F1 and macro-F1.
+- Exact-match evaluation.
+- Average and maximum OCR-plus-extraction processing time.
+- Pages-per-minute throughput.
+- Percentage of measured pages processed within three seconds.
+
+### Available API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/benchmark/datasets` | List available datasets |
+| POST | `/api/benchmark/run` | Execute a benchmark |
+
+Example:
+
+```text
+POST /api/benchmark/run?limit=25&dataset=synthetic_ids
 ```
 
-The builder detects FUNSD image/annotation pairs and adds the OCR text references to `datasets/manifest.jsonl`. FUNSD is a form-understanding benchmark; SROIE is a receipt benchmark. Report their results separately rather than presenting a combined score as KYC identity accuracy.
+Benchmark runs are bounded to 10–200 records per request.
 
-## Benchmarking
+### Current Recorded Results
 
-Open the dashboard and choose a dataset and sample size. The default is 25 records; the maximum per request is 200. The API also supports:
+| Metric | Recorded result |
+|---|---:|
+| Automated tests | 19 passed |
+| Field-level micro-F1 | 91.67% |
+| Average processing time | 662.31 ms/page |
+| Maximum processing time | 688.23 ms/page |
+| Pages under 3 seconds | 3/3 |
+| Throughput | 90.59 pages/minute |
+| Bilingual OCR mean confidence | 81.87% |
+| Exact-match STP proxy | 66.67% |
 
-- `GET /api/benchmark/datasets`
-- `POST /api/benchmark/run?limit=25&dataset=SROIE`
+**Evaluation context:**
 
-The score reports normalized character-level text similarity and exact match for available labelled fields. Scores depend on installed OCR languages and the local machine. A benchmark score is not a production KYC accuracy guarantee.
+- The F1 and timing results are from a small benchmark containing three synthetic ID samples.
+- The field-level F1 exceeds the PS-03 target of 0.85 on this sample, but the sample is too small to establish general KYC accuracy.
+- The bilingual OCR confidence is an OCR confidence measurement, not structured field-extraction accuracy.
+- The 66.67% result is an exact-match proxy, not a validated production straight-through processing rate.
+- The timing measures OCR and extraction, not the complete upload, preprocessing, persistence and human-review workflow.
+- Results depend on the local machine and installed OCR language data.
 
-## Safety
+These results are prototype measurements, not production performance guarantees.
 
-Use synthetic or explicitly authorized test documents only. Do not upload real Aadhaar, PAN, passport, bank statements or other sensitive personal documents to the demo. This local prototype is not production-hardened authentication or compliance software.
+---
 
+## 9. Testing
 
-## Human review workflow (added)
-
-1. Start the application with `START_HERE.bat`.
-2. Open `http://127.0.0.1:8081/review` (or use **Human Review** from the dashboard).
-3. Sign in as **KYC Operations Executive** (`exec` / `DemoExec@2026`) to inspect the queue, confirm OCR values, or correct permitted fields.
-4. Sign in as **Senior KYC Checker** (`checker` / `DemoChecker@2026`) to make the final Approve, Return, or Escalate decision.
-5. Review fields alongside the source page. When OCR bounding boxes are available, flagged regions are outlined on the image. A missing bounding box is shown as unavailable; the UI does not invent a highlight.
-6. Every field confirmation/correction requires a reason and is written to the correction/audit trail. The executive role cannot edit the protected ID-number field or make final document decisions.
-
-These are demo credentials for local hackathon demonstration only. Replace the demo authentication before any real deployment. Human review confirms the extracted content against the supplied scan; it does not authenticate a government identity document.
-
-
-## Improvement update (field extraction and benchmark metrics)
-
-This improved build adds:
-
-- More tolerant label matching for common identity-card/KYC variants (for example, holder/cardholder name, DOB, UID/document/card number) and OCR lines where punctuation is missing.
-- True field-level exact-match precision, recall and F1. A wrong non-empty value counts as both FP and FN; a missing value counts as FN; an unlabelled extra value counts as FP.
-- Per-field metrics plus pooled micro-F1 and macro-F1, separately for each dataset.
-- Per-page OCR + extraction timing in benchmark responses, including average/max time and the share of measured pages under 3 seconds. This is a measured sample result on the current machine, not a guarantee for all CPUs or the complete upload pipeline.
-- Additional redaction of sensitive numeric patterns from audit correction reasons and persisted processing error diagnostics.
-
-### Run the tests
-
-From the `backend` folder with the project virtual environment activated:
+Run the automated test suite from the project root:
 
 ```powershell
-py -m pytest -q
+py -m pytest -q .\backend\tests
 ```
 
-### Run and interpret benchmarks
+Latest recorded test execution:
 
-Run `/api/benchmark/run?limit=25&dataset=synthetic_ids` (or select the dataset in the dashboard). Review `field_precision_recall_f1`, `field_macro_f1`, `per_field_metrics`, and `performance`. Use a labelled ground-truth manifest; synthetic records alone are too small to establish a general 0.85 F1 target. Add the official FUNSD and SROIE files separately and report each dataset independently. The benchmark timing measures OCR + extraction, not upload, PDF rendering, preprocessing, database writes, or reviewer actions.
+```text
+19 passed in 46.05s
+```
 
+The tests cover API behavior, extraction, benchmark metrics, classification, validation and privacy-related functionality.
 
-## Final demo build notes (December 2026)
-- Benchmark dataset filters accept both canonical IDs (`synthetic_ids`) and human-readable labels (`Synthetic IDs`).
-- The bundled manifest is regenerated from `datasets/synthetic_manifest.jsonl`; the three bundled ID images are fictional test samples. FUNSD and SROIE must be downloaded separately.
-- Clean-page OCR uses a PSM 6 fast path when measured confidence and text coverage are strong, and falls back to additional layouts for weaker scans.
-- Benchmark output reports field-level F1, average/max milliseconds per page, pages per minute, and the under-three-second rate. These are measurements from the machine running the benchmark, not universal guarantees.
-- The live OCR demo masks identity-number values and redacts sensitive number patterns in displayed OCR text.
-- All reviewer corrections and decisions are recorded in the audit history.
+---
 
+## 10. Current Limitations and Future Improvements
 
-## Final acceptance evidence
+The following areas remain important for further development:
 
-See [PS03_FINAL_ACCEPTANCE.md](PS03_FINAL_ACCEPTANCE.md) for the requirement-by-requirement implementation map, local synthetic-ID benchmark evidence, dataset limitations, and remaining acceptance gates. The report intentionally distinguishes implemented functionality from metrics that still require full labelled datasets and target-machine testing.
+1. **Larger evaluation datasets:** Expand labelled KYC test samples to improve confidence in the measured F1 score.
+2. **Telugu field extraction:** Improve structured extraction of names, dates and ID numbers from bilingual documents.
+3. **Reviewer verification:** Complete end-to-end testing of field corrections and their corresponding audit records.
+4. **Image-region verification:** Test bounding-box highlighting across representative document layouts.
+5. **SROIE evaluation:** Obtain the complete authorized receipt dataset and report its benchmark independently.
+6. **Production readiness:** Strengthen authentication, authorization, deployment security and operational monitoring before real-world use.
+7. **Additional languages:** Extend OCR support to more Indian languages.
 
-## PS-03 requirements and success-metric mapping
+---
 
-See [PS03_REQUIREMENTS_AND_METRICS.md](PS03_REQUIREMENTS_AND_METRICS.md) for the full requirement-to-code mapping, metric definitions, acceptance targets and reproducible evaluation steps. The dashboard includes the field-level F1 target (≥85%) and the percentage of benchmark pages completed under 3 seconds.
+## 11. Privacy and Responsible Use
+
+VeriKYC is a local hackathon prototype and is not certified identity-verification or regulatory-compliance software.
+
+- Use fictional, synthetic or explicitly authorized test documents only.
+- Never upload real Aadhaar, PAN, passport, bank statements or customer KYC records to the demonstration environment.
+- Do not treat OCR extraction or format validation as proof of document authenticity.
+- Human reviewers must verify extracted information against the supplied source document.
+- Replace demonstration authentication and review all security controls before any real deployment.
+
+---
+
+## 12. Project Documentation
+
+Additional implementation and acceptance details are available here:
+
+- [`PS03_FINAL_ACCEPTANCE.md`](PS03_FINAL_ACCEPTANCE.md) — Requirement-by-requirement implementation status and acceptance evidence.
+- [`PS03_REQUIREMENTS_AND_METRICS.md`](PS03_REQUIREMENTS_AND_METRICS.md) — Requirements mapping, success metrics and evaluation methodology.
+- [`PS03_HARDENING_CHANGELOG.md`](PS03_HARDENING_CHANGELOG.md) — Implementation hardening and change history.
+- [`DATASET_PACKAGE_STATUS.md`](DATASET_PACKAGE_STATUS.md) — Dataset availability and limitations.
+- [`DEMO_WALKTHROUGH.md`](DEMO_WALKTHROUGH.md) — Prototype demonstration steps.
+- [`backend/OCR_SETUP.md`](backend/OCR_SETUP.md) — OCR installation and configuration.
+
+---
+
+## 13. Team
+
+**VeriKYC — PS-03: Intelligent KYC Document Processing**
+
+G. Pullaiah College of Engineering and Technology, Kurnool
+
+**Team Lead:** Tharuni Neella
+
+**Team Members:**
+- S. Saira Banu
+- S. Zubiya Afreen
+- P. Spandana
+- G. Keerthi
+- K. Bhanu Tejaswini Reddy
+
+---
+
+**VeriKYC — Smarter KYC. Faster Processing. Human-Assured Decisions.**
